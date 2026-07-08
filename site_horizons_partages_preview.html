@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizons Partagés - Association Loi 1901</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',system-ui,sans-serif;line-height:1.5}
+    .w{max-width:680px;margin:0 auto;font-family:system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+
+    /* NAV */
+    .nav{background:#1A5A96;padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-radius:12px 12px 0 0}
+    .nav-logo{font-weight:900;font-size:1.1rem;color:#fff}
+    .nav-logo span{color:#F39C12}
+    .nav-links{display:flex;gap:1rem;align-items:center}
+    .nav-links a{font-size:.78rem;color:rgba(255,255,255,.8)}
+    .nav-cta{background:#F39C12;color:#fff!important;padding:.3rem .85rem;border-radius:50px;font-weight:700;font-size:.75rem!important}
+
+    /* HERO */
+    .hero{background:linear-gradient(175deg,#b8d9f3 0%,#ddeefb 45%,#edf8e6 70%,#c3e89a 100%);padding:2.5rem 1.5rem;text-align:center;position:relative;overflow:hidden;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .sun{width:60px;height:60px;background:radial-gradient(circle,#ffe066 30%,#F39C12 70%,transparent 100%);border-radius:50%;margin:0 auto 1rem;box-shadow:0 0 30px 10px rgba(243,156,18,.25)}
+    .hero-badge{display:inline-block;background:rgba(255,255,255,.88);color:#0f3d6b;padding:.3rem .9rem;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.9rem;border:1.5px solid rgba(26,90,150,.18)}
+    .hero-title{font-weight:900;font-size:1.8rem;color:#0f3d6b;line-height:1.15;margin-bottom:.75rem}
+    .hero-title em{color:#F39C12;font-style:normal}
+    .hero-sub{font-size:.88rem;color:#2d4a6b;max-width:480px;margin:0 auto .9rem;font-weight:500}
+    .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1rem}
+    .pill{background:rgba(255,255,255,.82);border:1.5px solid rgba(26,90,150,.2);color:#0f3d6b;padding:.3rem .8rem;border-radius:50px;font-size:.72rem;font-weight:700}
+    .btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+    .btn-g{background:#F39C12;color:#fff;padding:.6rem 1.3rem;border-radius:50px;font-weight:700;font-size:.82rem}
+    .btn-n{background:#1A5A96;color:#fff;padding:.6rem 1.3rem;border-radius:50px;font-weight:700;font-size:.82rem}
+    .btn-o{background:transparent;color:#1A5A96;border:2px solid #1A5A96;padding:.58rem 1.3rem;border-radius:50px;font-weight:700;font-size:.82rem}
+    /* ROAD SVG */
+    .road-wrap{position:absolute;bottom:0;left:0;right:0;height:90px;overflow:hidden}
+    .road-wrap svg{width:100%;height:100%}
+
+    /* MISSIONS */
+    .missions{background:#f3f4f6;padding:2rem 1.5rem}
+    .s-label{display:inline-block;background:#E8F4FD;color:#1A5A96;padding:.22rem .75rem;border-radius:50px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+    .s-title{font-weight:900;font-size:1.35rem;color:#0f3d6b;margin-bottom:.5rem}
+    .s-sub{font-size:.85rem;color:#6b7280;margin-bottom:1.4rem}
+    .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .mc{background:#fff;border-radius:14px;padding:1.1rem;border:1px solid rgba(26,90,150,.1)}
+    .mc-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.8rem}
+    .ib{background:#E8F4FD}.ig{background:#fef9ec}.ip{background:#f5eef8}
+    .mc h3{font-weight:800;font-size:.85rem;color:#0f3d6b;margin-bottom:.4rem}
+    .mc p{color:#6b7280;font-size:.72rem;line-height:1.5}
+    .mc ul{list-style:none;margin-top:.6rem}
+    .mc li{font-size:.7rem;color:#1A2A3A;margin-bottom:.25rem;display:flex;gap:.3rem}
+    .lb::before{content:'✓';color:#1A5A96;font-weight:700}
+    .lg::before{content:'✓';color:#F39C12;font-weight:700}
+    .lp::before{content:'✓';color:#8E44AD;font-weight:700}
+    .m-tag{display:inline-block;margin-top:.7rem;padding:.2rem .55rem;border-radius:50px;font-size:.65rem;font-weight:700}
+    .tb{background:#E8F4FD;color:#1A5A96}.tg{background:#fef9ec;color:#7a5200}.tp{background:#f5eef8;color:#6c3483}
+
+    /* PUBLIC */
+    .public{background:#fff;padding:2rem 1.5rem}
+    .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1rem}
+    .pc{background:#E8F4FD;border-radius:12px;padding:1rem;text-align:center;border:1px solid rgba(26,90,150,.12)}
+    .pc-e{font-size:1.6rem;margin-bottom:.4rem;display:block}
+    .pc h4{font-weight:800;font-size:.75rem;color:#0f3d6b;margin-bottom:.2rem}
+    .pc p{font-size:.65rem;color:#2d4a6b;line-height:1.4}
+
+    /* IMPACT */
+    .impact{background:#1A5A96;color:#fff;padding:2rem 1.5rem}
+    .impact .s-label{background:rgba(255,255,255,.15);color:#fff}
+    .impact .s-title{color:#fff}
+    .impact .s-sub{color:rgba(255,255,255,.72)}
+    .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.2rem}
+    .st{text-align:center;padding:1rem;background:rgba(255,255,255,.08);border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+    .sn{font-weight:900;font-size:1.8rem;color:#F39C12;line-height:1;margin-bottom:.3rem}
+    .sl{font-size:.65rem;color:rgba(255,255,255,.78)}
+
+    /* AIDER */
+    .aider{background:#f3f4f6;padding:2rem 1.5rem}
+    .agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .ac{background:#fff;border-radius:14px;padding:1.2rem;text-align:center;border:1px solid rgba(26,90,150,.1)}
+    .ac-e{font-size:2rem;margin-bottom:.7rem;display:block}
+    .ac h3{font-weight:900;font-size:.9rem;color:#0f3d6b;margin-bottom:.4rem}
+    .ac p{color:#6b7280;font-size:.72rem;line-height:1.5;margin-bottom:.8rem}
+    .fiscal{border-radius:8px;padding:.5rem .7rem;margin-bottom:.8rem;font-size:.68rem;font-weight:600}
+    .fg{background:#fef9ec;border:1px solid rgba(243,156,18,.3);color:#7a5200}
+    .fgr{background:#eafaf1;border:1px solid rgba(39,174,96,.3);color:#1a5c34}
+    .fp{background:#f5eef8;border:1px solid rgba(142,68,173,.25);color:#6c3483}
+    .btn-small{display:block;text-align:center;padding:.55rem 1rem;border-radius:50px;font-weight:700;font-size:.75rem}
+    .bs-gold{background:#F39C12;color:#fff}
+    .bs-navy{background:#1A5A96;color:#fff}
+    .bs-out{background:transparent;color:#1A5A96;border:2px solid #1A5A96}
+
+    /* MECENAT */
+    .mecenat{background:#fff;padding:2rem 1.5rem}
+    .mecgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+    .mcard{border-radius:12px;padding:1.1rem;border:2px solid transparent}
+    .mbr{background:#fdf3e3;border-color:#e59866}
+    .mar{background:#f4f6f7;border-color:#aab7b8}
+    .mor{background:#fef9e7;border-color:#f9ca24}
+    .mpl{background:#eaf2ff;border-color:#1A5A96}
+    .mcard h4{font-weight:900;font-size:.82rem;color:#1A2A3A;margin-bottom:.2rem}
+    .mcard .price{font-weight:900;font-size:1.2rem;color:#1A5A96;margin-bottom:.15rem}
+    .mcard .eco{font-size:.65rem;color:#27AE60;font-weight:700;margin-bottom:.5rem}
+    .mcard ul{list-style:none}
+    .mcard li{font-size:.65rem;color:#1A2A3A;margin-bottom:.2rem}
+    .mcard li::before{content:'★ ';color:#F39C12}
+
+    /* CONTACT */
+    .contact{background:#f3f4f6;padding:2rem 1.5rem}
+    .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+    .cinfo h3{font-weight:800;font-size:.95rem;color:#0f3d6b;margin-bottom:.9rem}
+    .citem{display:flex;gap:.6rem;margin-bottom:.7rem;align-items:flex-start}
+    .cic{width:34px;height:34px;flex-shrink:0;background:#E8F4FD;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+    .citem strong{display:block;font-weight:700;font-size:.78rem;color:#1A2A3A;margin-bottom:.1rem}
+    .citem span{font-size:.72rem;color:#6b7280}
+    .emails{margin-top:1rem}
+    .erow{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;background:#E8F4FD;border-radius:8px;margin-bottom:.4rem}
+    .ebadge{background:#1A5A96;color:#fff;padding:.15rem .45rem;border-radius:5px;font-size:.6rem;font-weight:700;text-transform:uppercase;min-width:56px;text-align:center;flex-shrink:0}
+    .erow span{color:#1A5A96;font-weight:600;font-size:.72rem}
+    .cform{background:#E8F4FD;border-radius:14px;padding:1.2rem;border:1px solid rgba(26,90,150,.12)}
+    .cform h3{font-weight:800;font-size:.9rem;color:#0f3d6b;margin-bottom:.9rem}
+    .fg2{margin-bottom:.6rem}
+    .fg2 label{display:block;font-size:.72rem;font-weight:600;color:#1A2A3A;margin-bottom:.25rem}
+    .fg2 input,.fg2 select,.fg2 textarea{width:100%;padding:.55rem .75rem;border:1.5px solid rgba(26,90,150,.2);border-radius:8px;font-size:.78rem;font-family:system-ui;background:#fff;color:#1A2A3A;outline:none}
+    .fg2 textarea{height:65px;resize:vertical}
+    .bsub{width:100%;background:#1A5A96;color:#fff;padding:.65rem;border:none;border-radius:50px;font-size:.82rem;font-weight:700;cursor:pointer}
+
+    /* FOOTER */
+    .footer{background:#1A2A3A;color:rgba(255,255,255,.78);padding:1.75rem 1.5rem 1rem;border-radius:0 0 12px 12px}
+    .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+    .flogo{font-weight:900;font-size:1.1rem;color:#fff;margin-bottom:.5rem}
+    .flogo span{color:#F39C12}
+    .fdesc{font-size:.72rem;line-height:1.6;color:rgba(255,255,255,.5);margin-bottom:.7rem}
+    .ftags{display:flex;flex-wrap:wrap;gap:.35rem}
+    .ftag{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);padding:.17rem .5rem;border-radius:50px;font-size:.62rem}
+    .fcol h4{font-weight:800;font-size:.8rem;color:#fff;margin-bottom:.6rem}
+    .fcol ul{list-style:none}
+    .fcol li{margin-bottom:.4rem}
+    .fcol a{font-size:.72rem;color:rgba(255,255,255,.5)}
+    .fbot{margin-top:1.4rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;font-size:.65rem;color:rgba(255,255,255,.35);flex-wrap:wrap;gap:.4rem}
+    .fbadge{background:rgba(243,156,18,.15);color:#F39C12;border:1px solid rgba(243,156,18,.3);padding:.2rem .6rem;border-radius:50px;font-size:.62rem;font-weight:700}
+  </style>
+</head>
+<body>
+
+<div class="w">
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-logo">🌅 Horizons<span>Partagés</span></div>
+  <div class="nav-links">
+    <a href="#">Missions</a>
+    <a href="#">Public</a>
+    <a href="#">Mécénat</a>
+    <a href="#">Contact</a>
+    <a href="#" class="nav-cta">❤️ Faire un don</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="road-wrap">
+    <svg viewBox="0 0 680 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="340" cy="15" rx="200" ry="12" fill="rgba(39,174,96,.2)"/>
+      <polygon points="275,8 405,8 680,90 0,90" fill="rgba(39,120,60,.14)"/>
+      <polygon points="305,8 375,8 440,90 240,90" fill="#c8a96e" opacity=".65"/>
+      <polygon points="325,8 355,8 380,90 300,90" fill="#d4b47a" opacity=".78"/>
+      <line x1="340" y1="8" x2="340" y2="90" stroke="white" stroke-width="2.5" stroke-dasharray="12,9" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="sun"></div>
+  <div class="hero-badge">🏛 Association Loi 1901 — Asnières-sur-Seine (92)</div>
+  <div class="hero-title">Ensemble vers de <em>nouveaux horizons</em></div>
+  <div class="hero-sub">Nous brisons l'isolement des personnes à mobilité réduite grâce au transport adapté, aux sorties culturelles et à la médiation numérique.</div>
+  <div class="pills">
+    <span class="pill">🚐 Transport adapté PMR</span>
+    <span class="pill">🎭 Sorties culturelles</span>
+    <span class="pill">💻 Médiation numérique</span>
+  </div>
+  <div class="btns">
+    <a href="#" class="btn-g">❤️ Faire un don</a>
+    <a href="#" class="btn-n">Nos missions →</a>
+    <a href="#" class="btn-o">🤝 Devenir bénévole</a>
+  </div>
+</div>
+
+<!-- MISSIONS -->
+<div class="missions">
+  <div class="s-label">Nos missions</div>
+  <div class="s-title">Ce que nous faisons</div>
+  <div class="s-sub">Trois missions complémentaires pour briser l'isolement et favoriser l'inclusion.</div>
+  <div class="mgrid">
+    <div class="mc">
+      <div class="mc-icon ib">🚐</div>
+      <h3>Transport adapté PMR</h3>
+      <p>Bénévoles formés TPMR, véhicules aménagés, prise en charge à domicile.</p>
+      <ul>
+        <li class="lb">Prise en charge domicile</li>
+        <li class="lb">Véhicules aménagés PMR</li>
+        <li class="lb">Bénévoles formés TPMR</li>
+        <li class="lb">Assurance spécifique</li>
+      </ul>
+      <span class="m-tag tb">🚐 Gratuit</span>
+    </div>
+    <div class="mc">
+      <div class="mc-icon ig">🎭</div>
+      <h3>Sorties culturelles</h3>
+      <p>Musées, théâtres, cinémas, expositions — lieux accessibles, accompagnement complet.</p>
+      <ul>
+        <li class="lg">Musées et expositions</li>
+        <li class="lg">Théâtres et cinémas</li>
+        <li class="lg">Sites patrimoniaux</li>
+        <li class="lg">Accompagnement complet</li>
+      </ul>
+      <span class="m-tag tg">🎭 1/mois minimum</span>
+    </div>
+    <div class="mc">
+      <div class="mc-icon ip">💻</div>
+      <h3>Médiation numérique</h3>
+      <p>CAF, Ameli, impôts, France Travail — ateliers individuels et collectifs dans nos locaux.</p>
+      <ul>
+        <li class="lp">CAF, Ameli, impôts</li>
+        <li class="lp">France Travail, retraite</li>
+        <li class="lp">Smartphone et tablette</li>
+        <li class="lp">Ateliers collectifs</li>
+      </ul>
+      <span class="m-tag tp">💻 Dans nos locaux</span>
+    </div>
+  </div>
+</div>
+
+<!-- PUBLIC -->
+<div class="public">
+  <div class="s-label">Notre public</div>
+  <div class="s-title">Qui aidons-nous ?</div>
+  <div class="pgrid">
+    <div class="pc"><span class="pc-e">🧓</span><h4>Personnes âgées</h4><p>Seniors isolés, résidents d'EHPAD</p></div>
+    <div class="pc"><span class="pc-e">🦽</span><h4>Personnes handicapées</h4><p>Handicap moteur, sensoriel, cognitif</p></div>
+    <div class="pc"><span class="pc-e">🦿</span><h4>Personnes amputées</h4><p>Membres supérieurs ou inférieurs</p></div>
+    <div class="pc"><span class="pc-e">📱</span><h4>Éloignés du numérique</h4><p>Difficultés avec les outils numériques</p></div>
+  </div>
+</div>
+
+<!-- IMPACT -->
+<div class="impact">
+  <div class="s-label">Notre impact</div>
+  <div class="s-title">Des objectifs concrets</div>
+  <div class="s-sub">Nos ambitions pour la première année à Asnières-sur-Seine.</div>
+  <div class="sgrid">
+    <div class="st"><div class="sn">12</div><div class="sl">Sorties culturelles / an</div></div>
+    <div class="st"><div class="sn">50+</div><div class="sl">Bénéficiaires accompagnés</div></div>
+    <div class="st"><div class="sn">10</div><div class="sl">Bénévoles mobilisés</div></div>
+    <div class="st"><div class="sn">30K€</div><div class="sl">Objectif collecte an 1</div></div>
+  </div>
+</div>
+
+<!-- AIDER -->
+<div class="aider">
+  <div class="s-label">Nous soutenir</div>
+  <div class="s-title">Comment nous aider ?</div>
+  <div class="agrid">
+    <div class="ac">
+      <span class="ac-e">❤️</span>
+      <h3>Faire un don</h3>
+      <p>100% utilisé pour nos bénéficiaires — transport, sorties, numérique.</p>
+      <div class="fiscal fg">🎁 66% déduit de vos impôts</div>
+      <a href="#" class="btn-small bs-gold">Donner sur HelloAsso →</a>
+    </div>
+    <div class="ac">
+      <span class="ac-e">🤝</span>
+      <h3>Devenir bénévole</h3>
+      <p>Chauffeur, accompagnateur, formateur numérique — toutes compétences bienvenues.</p>
+      <div class="fiscal fgr">✅ Compatible avec l'ARE (chômage)</div>
+      <a href="#" class="btn-small bs-navy">Rejoindre l'équipe →</a>
+    </div>
+    <div class="ac">
+      <span class="ac-e">🏢</span>
+      <h3>Mécénat entreprise</h3>
+      <p>60% déduit de votre IS. Visibilité véhicules, événements, réseaux.</p>
+      <div class="fiscal fp">💼 60% déduit de votre IS</div>
+      <a href="#" class="btn-small bs-out">Voir les formules →</a>
+    </div>
+  </div>
+</div>
+
+<!-- MECENAT -->
+<div class="mecenat">
+  <div class="s-label">Mécénat d'entreprise</div>
+  <div class="s-title">Nos formules de partenariat</div>
+  <div class="mecgrid">
+    <div class="mcard mbr">
+      <h4>🥉 Bronze</h4>
+      <div class="price">500 €</div>
+      <div class="eco">↳ Coût réel : 200 €</div>
+      <ul>
+        <li>Logo sur nos flyers</li>
+        <li>Mention réseaux sociaux</li>
+        <li>Invitation au gala</li>
+        <li>Attestation don IS</li>
+      </ul>
+    </div>
+    <div class="mcard mar">
+      <h4>🥈 Argent</h4>
+      <div class="price">1 500 €</div>
+      <div class="eco">↳ Coût réel : 600 €</div>
+      <ul>
+        <li>Logo sur le véhicule</li>
+        <li>Site internet + réseaux</li>
+        <li>2 invitations gala</li>
+        <li>Post Instagram dédié</li>
+      </ul>
+    </div>
+    <div class="mcard mor">
+      <h4>🥇 Or</h4>
+      <div class="price">5 000 €</div>
+      <div class="eco">↳ Coût réel : 2 000 €</div>
+      <ul>
+        <li>Logo premium véhicule</li>
+        <li>Table VIP gala (10 p.)</li>
+        <li>Communiqué de presse</li>
+        <li>Partenaire officiel</li>
+      </ul>
+    </div>
+    <div class="mcard mpl">
+      <h4>💎 Platine</h4>
+      <div class="price">10 000 €+</div>
+      <div class="eco">↳ Coût réel : 4 000 €</div>
+      <ul>
+        <li>Nom lié à l'association</li>
+        <li>Toutes contreparties Or</li>
+        <li>Rapport RSE personnalisé</li>
+        <li>Bénévoles détachés</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+  <div class="s-label">Contact</div>
+  <div class="s-title">Prenons contact</div>
+  <div class="cgrid">
+    <div class="cinfo">
+      <h3>Nos coordonnées</h3>
+      <div class="citem"><div class="cic">📍</div><div><strong>Siège social</strong><span>Asnières-sur-Seine, 92600</span></div></div>
+      <div class="citem"><div class="cic">👤</div><div><strong>Président</strong><span>Mounir GHRAB</span></div></div>
+      <div class="citem"><div class="cic">💼</div><div><strong>Trésorier</strong><span>Mickaël CANO</span></div></div>
+      <div class="emails">
+        <div class="erow"><span class="ebadge">Contact</span><span>contact@horizons-partages.fr</span></div>
+        <div class="erow"><span class="ebadge">Président</span><span>president@horizons-partages.fr</span></div>
+        <div class="erow"><span class="ebadge">Bénévoles</span><span>benevoles@horizons-partages.fr</span></div>
+        <div class="erow"><span class="ebadge">Dons</span><span>dons@horizons-partages.fr</span></div>
+        <div class="erow"><span class="ebadge">Numérique</span><span>numerique@horizons-partages.fr</span></div>
+      </div>
+    </div>
+    <div class="cform">
+      <h3>Envoyez-nous un message</h3>
+      <div class="fg2"><label>Votre nom</label><input type="text" placeholder="Prénom Nom"></div>
+      <div class="fg2"><label>Votre email</label><input type="email" placeholder="votre@email.fr"></div>
+      <div class="fg2"><label>Objet</label>
+        <select>
+          <option>Je souhaite faire un don</option>
+          <option>Devenir bénévole chauffeur</option>
+          <option>Bénévole médiateur numérique</option>
+          <option>Mécénat d'entreprise</option>
+          <option>Demande de transport PMR</option>
+          <option>Atelier médiation numérique</option>
+        </select>
+      </div>
+      <div class="fg2"><label>Message</label><textarea placeholder="Dites-nous en plus…"></textarea></div>
+      <button class="bsub" onclick="this.textContent='✅ Envoyé ! Merci';this.style.background='#27AE60';setTimeout(()=>{this.textContent='Envoyer le message ✉️';this.style.background='#1A5A96'},2500)">Envoyer le message ✉️</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="fgrid">
+    <div>
+      <div class="flogo">🌅 Horizons<span>Partagés</span></div>
+      <p class="fdesc">Association loi 1901 à but non lucratif fondée à Asnières-sur-Seine. Transport adapté, sorties culturelles et médiation numérique.</p>
+      <div class="ftags">
+        <span class="ftag">🚐 Transport PMR</span>
+        <span class="ftag">🎭 Sorties culturelles</span>
+        <span class="ftag">💻 Médiation numérique</span>
+        <span class="ftag">📍 Asnières-sur-Seine</span>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#">Nos missions</a></li>
+        <li><a href="#">Notre public</a></li>
+        <li><a href="#">Notre impact</a></li>
+        <li><a href="#">Mécénat</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Nous soutenir</h4>
+      <ul>
+        <li><a href="#">Faire un don</a></li>
+        <li><a href="#">Devenir bénévole</a></li>
+        <li><a href="#">Mécénat entreprise</a></li>
+        <li><a href="#">contact@horizons-partages.fr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2025 Horizons Partagés — Association Loi 1901 — Asnières-sur-Seine (92600) — Président : Mounir GHRAB</span>
+    <span class="fbadge">RNA en cours d'obtention</span>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>
