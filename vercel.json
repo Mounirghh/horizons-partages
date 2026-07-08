@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/site_horizons_partages_preview.html"
+    }
+  ]
+}
